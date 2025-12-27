@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ patient_name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #007BFF;
+        }
+        .logo {
+            height: 100px;
+            margin-bottom: 10px;
+        }
+        .clinic-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007BFF;
+            margin: 10px 0;
+        }
+        .clinic-details {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .invoice-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #007BFF;
+            text-align: right;
+            margin-top: -60px;
+        }
+        .invoice-info {
+            margin: 30px 0;
+            font-size: 14px;
+        }
+        .bill-to {
+            margin: 30px 0;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .total-row {
+            background-color: #f0f8ff;
+            font-weight: bold;
+        }
+        .thank-you {
+            text-align: center;
+            font-size: 16px;
+            margin: 40px 0;
+            font-style: italic;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        {% if logo %}
+        <img src="{{ logo }}" class="logo" alt="Clinic Logo">
+        {% endif %}
+        <div class="clinic-name">The Tooth Doctor - Advanced Dental Care Centre</div>
+        <div class="clinic-details">
+            No.9/3, First street, Thambu Swamy Nagar<br/>
+            Near Bus Stand, Thiruverkadu<br/>
+            Chennai, Tamil Nadu, India<br/>
+            +91 63690 90441 | toothdoctor.in@gmail.com
+        </div>
+        <div class="invoice-title">INVOICE</div>
+    </div>
+
+    <div class="invoice-info">
+        <strong>Invoice Number:</strong> {{ invoice_num }}<br/>
+        <strong>Date Issued:</strong> {{ issued }}<br/>
+        <strong>Due Date:</strong> {{ due }}
+    </div>
+
+    <div class="bill-to">
+        <strong>BILL TO:</strong><br/>
+        {{ patient_name }}<br/>
+        {{ patient_address }}<br/>
+        {{ patient_phone }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Treatment</th>
+                <th>Charge (₹)</th>
+                <th>Running Total (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>{{ bill[2] }}</td>
+                <td>{{ bill[3] }}</td>
+                <td>{{ "%.2f"|format(bill[4]) }}</td>
+                <td>{{ "%.2f"|format(bill[5]) }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="3" style="text-align: right;"><strong>TOTAL</strong></td>
+                <td><strong>₹ {{ "%.2f"|format(bills[-1][5]) }}</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="thank-you">
+        Thank you for trusting us with your smile! 🦷
+    </div>
+
+    <div class="copyright">
+        Developed by Ashwin © 2025
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/dashboard">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" width="40" height="40" class="rounded-circle me-2" onerror="this.style.display='none'">
+      <i class="fas fa-tooth text-white me-2" style="display: none;" id="fallback-icon"></i>
+      The Tooth Doctor
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="/add_patient"><i class="fas fa-user-plus me-2"></i>Add Patient</a></li>
+        <li class="nav-item"><a class="nav-link" href="/view_patients"><i class="fas fa-users me-2"></i>View Patients</a></li>
+        <li class="nav-item"><a class="nav-link" href="/billing"><i class="fas fa-file-invoice-dollar me-2"></i>Generate Bill</a></li>
+        <li class="nav-item"><a class="nav-link" href="/view_bills"><i class="fas fa-clipboard-list me-2"></i>View Bills</a></li>
+        <li class="nav-item"><a class="nav-link" href="/add_appointment"><i class="fas fa-calendar-plus me-2"></i>Add Appointment</a></li>
+        <li class="nav-item"><a class="nav-link" href="/view_appointments"><i class="fas fa-calendar-check me-2"></i>View Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="/attendance"><i class="fas fa-user-clock me-2"></i>Record Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="/view_attendance"><i class="fas fa-list-alt me-2"></i>View Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="/monthly_accounts"><i class="fas fa-chart-line me-2"></i>Monthly Accounts</a></li>
+      </ul>
+      <span class="navbar-text">
+        Welcome, <strong>{{ username }}</strong> | {{ today }}
+        <a href="/logout" class="btn btn-outline-light btn-sm ms-3"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const logo = document.querySelector('.navbar-brand img');
+  const fallback = document.getElementById('fallback-icon');
+  if (logo) {
+    logo.addEventListener('error', () => {
+      logo.style.display = 'none';
+      fallback.style.display = 'inline';
+    });
+  }
+</script>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - The Tooth Doctor Dental Clinic</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 76px; /* for fixed navbar */
+        }
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stats-card:hover {
+            transform: translateY(-10px);
+        }
+        .stats-icon {
+            font-size: 50px;
+            color: #007BFF;
+            margin-bottom: 15px;
+        }
+        .stats-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #007BFF;
+        }
+        .action-btn {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .btn-patient { background: #28a745; }
+        .btn-bill { background: #ffc107; color: #212529; }
+        .btn-appointment { background: #17a2b8; }
+        .btn-report { background: #6f42c1; }
+    </style>
+</head>
+<body>
+    {% include 'sidebar.html' %}
+
+    <div class="container">
+        <div class="row my-5">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-users stats-icon"></i>
+                    <div class="stats-number">0</div>
+                    <div class="stats-label">Total Patients</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-calendar-check stats-icon"></i>
+                    <div class="stats-number">0</div>
+                    <div class="stats-label">Today's Appointments</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-rupee-sign stats-icon"></i>
+                    <div class="stats-number">₹0</div>
+                    <div class="stats-label">Today's Revenue</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <i class="fas fa-file-invoice-dollar stats-icon"></i>
+                    <div class="stats-number">0</div>
+                    <div class="stats-label">Bills Generated Today</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-center my-5">Quick Actions</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-3 mb-4">
+                <a href="/add_patient" class="btn action-btn btn-patient d-block">
+                    <i class="fas fa-user-plus fa-3x mb-2"></i>
+                    Add New Patient
+                </a>
+            </div>
+            <div class="col-md-3 mb-4">
+                <a href="/billing" class="btn action-btn btn-bill d-block">
+                    <i class="fas fa-file-invoice-dollar fa-3x mb-2"></i>
+                    Generate Bill
+                </a>
+            </div>
+            <div class="col-md-3 mb-4">
+                <a href="/add_appointment" class="btn action-btn btn-appointment d-block">
+                    <i class="fas fa-calendar-plus fa-3x mb-2"></i>
+                    Book Appointment
+                </a>
+            </div>
+            <div class="col-md-3 mb-4">
+                <a href="/view_patients" class="btn action-btn btn-report d-block">
+                    <i class="fas fa-clipboard-list fa-3x mb-2"></i>
+                    View All Records
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
